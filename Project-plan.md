@@ -5,7 +5,8 @@ This project aims to replicate Whole Genome Sequencing data analysis of _Durio z
 
 ## Workflow and Project timeline
 The preliminary project plan is shown on the figure below. Any hours not assigned to a task in the workflow will be dedicated to troubleshooting, results analysis and visualization as well as extra analyses, if enough time left.
-![workflow GenomeAnalysis to github1](https://user-images.githubusercontent.com/52427029/228705187-57e09943-f89c-44c1-92f0-037cb684e373.jpg)
+![bwieub](https://user-images.githubusercontent.com/52427029/228705499-22dd33d2-8e54-4b08-b980-f82c50efd614.jpg)
+
 
 
 ## Data Management plan

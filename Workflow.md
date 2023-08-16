@@ -4,7 +4,7 @@ Please refer to the following diagram for clearer understanding of the workflow 
 
 ![Untitled Diagram (2)](https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/0ad68d07-3566-461c-b2d4-935b4b898c95)
 
-The code included in this wiki is only the _example commands_. These are often given only for one out of three scaffolds to avoid making this text unreadable. The full job files with imports, file management and slurm details can be found in the codefiles.
+The code included in this wiki is only the _example commands_. These are often given only for one out of three scaffolds to avoid making this text unreadable. The full job files with imports, file management (including _all_ the cd commands) and slurm details can be found in the codefiles.
 
 ## Raw data
 
@@ -58,7 +58,9 @@ The assembly based on genomic long reads was further improved using genomic shor
 `bwa index pacbioassembly_scaffold06.contigs.fasta` <br>
 `bwa mem -t 10 pacbioassembly_scaffold06.contigs.fasta /home/juliasul/GenomeAnalysis/DNA_prep_illumina/trimmomatic/illumina_scaffold06.paired.forward.trimmed.fastq.gz  /home/juliasul/GenomeAnalysis/DNA_prep_illumina/trimmomatic/illumina_scaffold06.paired.reverse.trimmed.fastq.gz > /proj/genomeanalysis2023/nobackup/work/jusu_bwa/scaffold06/aligned_scaffold06.sam` <br>
 The alignment was converted to a compressed format **.bam**, as well as sorted by position and indexed, using **SAMtools**: <br>
-``
+`samtools view -S -@ 10 -b scaffold06/aligned_scaffold06.sam > aligned_scaffold06.bam` <br>
+`samtools sort -o aligned_scaffold06_sorted.bam -@ 10 aligned_scaffold06.bam` <br>
+`samtools index -@ 10 aligned_scaffold06_sorted.bam` <br>
 
 The initial assembly was subsequently corrected with the alignment using software **Pilon**. The final assembly was Quality Controlled using **QUAST** and the sequence repeats were softmasked using **RepeatMasker**.
 

@@ -4,7 +4,7 @@ Please refer to the following diagram for clearer understanding of the workflow 
 
 ![Untitled Diagram (2)](https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/0ad68d07-3566-461c-b2d4-935b4b898c95)
 
-The code included in this wiki is only the commands, full job files with imports, file management and slurm details can be found in the codefiles.
+The code included in this wiki is only the _example commands_. These are often given only for one out of three scaffolds to avoid making this text unreadable. The full job files with imports, file management and slurm details can be found in the codefiles.
 
 ## Raw data
 
@@ -26,16 +26,15 @@ The reads represent nine different combinations of two plant cultivara (Musang K
 
 ## Short reads preprocessing
 
-Raw illumina reads, both genomic and transcriptomic, were Quality Controlled, trimmed, and Quality Controlled again. The programs used were **FastQC** and **Trimmomatic**.   
-Initial QC code:     
-`fastqc -o ~/GenomeAnalysis/DNA_prep_illumina/ -t 6 *`  
-Trimming code _for one scaffold_ (done for three):   
-`trimmomatic PE SRR6058604_scaffold_06.1P.fastq.gz SRR6058604_scaffold_06.2P.fastq.gz illumina_scaffold06.paired.forward.trimmed.fastq.gz illumina_scaffold06.unpaired.forward.trimmed.fastq.gz illumina_scaffold06.paired.reverse.trimmed.fastq.gz illumina_scaffold06.unpaired.reverse.trimmed.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 MINLEN:36`   
-Post-trim QC:   
+Raw illumina reads, both genomic and transcriptomic, were Quality Controlled, trimmed, and Quality Controlled again. The programs used were **FastQC** and **Trimmomatic**. <br>
+Initial QC code:<br>  
+`fastqc -o ~/GenomeAnalysis/DNA_prep_illumina/ -t 6 *`<br>
+Trimming code: <br>
+`trimmomatic PE SRR6058604_scaffold_06.1P.fastq.gz SRR6058604_scaffold_06.2P.fastq.gz illumina_scaffold06.paired.forward.trimmed.fastq.gz illumina_scaffold06.unpaired.forward.trimmed.fastq.gz illumina_scaffold06.paired.reverse.trimmed.fastq.gz illumina_scaffold06.unpaired.reverse.trimmed.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 MINLEN:36` <br> 
+Post-trim QC: <br>
 `fastqc -o ~/GenomeAnalysis/DNA_prep_illumina/fastq_trimmed -t 6 *`
 
-Transcriptome reads were preprocessed in the same way, but only reads from one experiment (SRR6040095) needed trimming, and the rest were left unchanged.      
-Code (trimmomatic for _one_ scaffold, done for three):
+Transcriptome reads were preprocessed in the same way, but only reads from one experiment (SRR6040095) needed trimming, and the rest were left unchanged.<br>
 `cd /proj/genomeanalysis2023/Genome_Analysis/4_Tean_Teh_2017/transcriptome/trimmed/` <br>
 `fastqc -o /home/juliasul/GenomeAnalysis/RNA_prep/fastQC_initial/fastqc_initial_repeat -t 10 *`  <br>
 `cd /proj/genomeanalysis2023/Genome_Analysis/4_Tean_Teh_2017/transcriptome/untrimmed/`   <br>
@@ -43,15 +42,23 @@ Code (trimmomatic for _one_ scaffold, done for three):
 `trimmomatic PE SRR6040095_scaffold_06.1.fastq.gz SRR6040095_scaffold_06.2.fastq.gz RNA_sc06.paired.forward.trimmed.fastq.gz RNA_sc06.unpaired.forward.trimmed.fastq.gz RNA_sc06.paired.reverse.trimmed.fastq.gz RNA_sc06.unpaired.reverse.trimmed.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 MINLEN:36`<br>
 `fastqc -o /home/juliasul/GenomeAnalysis/RNA_prep/fastQC_trimmed -t 10 RNA_sc06* RNA_sc10* RNA_sc11*`  
 
-The genomic reads passed QC well, while transcriptomic reads did not (both before and after trimming), failing among others in metrics of overrepresenteed sequences and per sequence GC content. The analysis was nevertheless continued with the same data.
+The genomic reads passed QC well, while transcriptomic reads did not (both before and after trimming), failing among others in metrics of overrepresenteed sequences and per sequence GC content. The analysis was nevertheless continued with the same data, due to lack of any other data or time.
 
 ## Assembly
 
-The initial assembly was made using long genomic PacBio reads. No initial preprocessing was made, because the assembly software used - **Canu** - includes a QC. The command outputed a **.fasta** file with an assembly. The code for this job can be found in folder "DNA_prep_assembly_pacbio".
+The initial assembly was made using long genomic PacBio reads. No initial preprocessing was made, because the assembly software used - **Canu** - includes a QC. <br> 
+The following command was used: <br>
+`canu -maxThreads=10 -useGrid=false -p pacbioassembly_scaffold11 -d . genomeSize=23775123 -pacbio SRR6037732_scaffold_11.fq.gz` <br>
+The command outputs a **.fasta** file with an assembly. 
 
 ## Assembly improvement
 
-The assembly based on genomic long reads was further improved using genomic short reads. The reads were first indexed and aligned to the assembly using software **BWA** with options **index** and **mem**, creating an alignment file in **.sam** format. The alignment was converted to a compressed format **.bam**, as well as sorted by position and indexed, using **SAMtools**.
+The assembly based on genomic long reads was further improved using genomic short reads. The reads were first indexed and aligned to the assembly using software **BWA** with options **index** and **mem**, creating an alignment file in **.sam** format:
+<br>
+`bwa index pacbioassembly_scaffold06.contigs.fasta
+bwa mem -t 10 pacbioassembly_scaffold06.contigs.fasta /home/juliasul/GenomeAnalysis/DNA_prep_illumina/trimmomatic/illumina_scaffold06.paired.forward.trimmed.fastq.gz  /home/juliasul/GenomeAnalysis/DNA_prep_illumina/trimmomatic/illumina_scaffold06.paired.reverse.trimmed.fastq.gz > /proj/genomeanalysis2023/nobackup/work/jusu_bwa/scaffold06/aligned_scaffold06.sam` <br>
+The alignment was converted to a compressed format **.bam**, as well as sorted by position and indexed, using **SAMtools**: <br>
+``
 
 The initial assembly was subsequently corrected with the alignment using software **Pilon**. The final assembly was Quality Controlled using **QUAST** and the sequence repeats were softmasked using **RepeatMasker**.
 

@@ -26,11 +26,11 @@ The reads represent nine different combinations of two plant cultivara (Musang K
 
 ## Short reads preprocessing
 
-Raw illumina reads, both genomic and transcriptomic, were Quality Controlled, trimmed, and Quality Controlled again. The programs used were **FastQC** and **Trimmomatic**, with the following code:
-`fastqc -o ~/GenomeAnalysis/DNA_prep_illumina/ -t 6 *`
-`trimmomatic PE SRR6058604_scaffold_06.1P.fastq.gz SRR6058604_scaffold_06.2P.fastq.gz illumina_scaffold06.paired.forward.trimmed.fastq.gz illumina_scaffold06.unpaired.forward.trimmed.fastq.gz illumina_scaffold06.paired.reverse.trimmed.fastq.gz illumina_scaffold06.unpaired.reverse.trimmed.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 MINLEN:36 \n
-trimmomatic PE SRR6058604_scaffold_10.1P.fastq.gz SRR6058604_scaffold_10.2P.fastq.gz  illumina_scaffold10.paired.forward.trimmed.fastq.gz illumina_scaffold10.unpaired.forward.trimmed.fastq.gz illumina_scaffold10.paired.reverse.trimmed.fastq.gz illumina_scaffold10.unpaired.reverse.trimmed.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 MINLEN:36 \n
-trimmomatic PE SRR6058604_scaffold_11.1P.fastq.gz SRR6058604_scaffold_11.2P.fastq.gz  illumina_scaffold11.paired.forward.trimmed.fastq.gz illumina_scaffold11.unpaired.forward.trimmed.fastq.gz illumina_scaffold11.paired.reverse.trimmed.fastq.gz illumina_scaffold11.unpaired.reverse.trimmed.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 MINLEN:36`
+Raw illumina reads, both genomic and transcriptomic, were Quality Controlled, trimmed, and Quality Controlled again. The programs used were **FastQC** and **Trimmomatic**, with the following code:  
+`fastqc -o ~/GenomeAnalysis/DNA_prep_illumina/ -t 6 *`  
+`trimmomatic PE SRR6058604_scaffold_06.1P.fastq.gz SRR6058604_scaffold_06.2P.fastq.gz illumina_scaffold06.paired.forward.trimmed.fastq.gz illumina_scaffold06.unpaired.forward.trimmed.fastq.gz illumina_scaffold06.paired.reverse.trimmed.fastq.gz illumina_scaffold06.unpaired.reverse.trimmed.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 MINLEN:36  
+trimmomatic PE SRR6058604_scaffold_10.1P.fastq.gz SRR6058604_scaffold_10.2P.fastq.gz  illumina_scaffold10.paired.forward.trimmed.fastq.gz illumina_scaffold10.unpaired.forward.trimmed.fastq.gz illumina_scaffold10.paired.reverse.trimmed.fastq.gz illumina_scaffold10.unpaired.reverse.trimmed.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 MINLEN:36   
+trimmomatic PE SRR6058604_scaffold_11.1P.fastq.gz SRR6058604_scaffold_11.2P.fastq.gz  illumina_scaffold11.paired.forward.trimmed.fastq.gz illumina_scaffold11.unpaired.forward.trimmed.fastq.gz illumina_scaffold11.paired.reverse.trimmed.fastq.gz illumina_scaffold11.unpaired.reverse.trimmed.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 MINLEN:36`  
 `fastqc -o ~/GenomeAnalysis/DNA_prep_illumina/fastq_trimmed -t 6 *`
 
 The code for these jobs can be found in folders "DNA_prep_illumina" and "RNA_prep". Even transcriptome reads were preprocessed in the same way, but only reads from one experiment (SRR6040095) needed trimming, and the rest were left unchanged.

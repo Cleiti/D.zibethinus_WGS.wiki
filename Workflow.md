@@ -35,7 +35,7 @@ Post-trim QC:
 `fastqc -o ~/GenomeAnalysis/DNA_prep_illumina/fastq_trimmed -t 6 *`
 
 Transcriptome reads were preprocessed in the same way, but only reads from one experiment (SRR6040095) needed trimming, and the rest were left unchanged.      
-Code (only adding code for one scaffold for trimmomatic, otherwise too long):   
+Code (trimmomatic for _one_ scaffold, done for three):
 `cd /proj/genomeanalysis2023/Genome_Analysis/4_Tean_Teh_2017/transcriptome/trimmed/` <br>
 `fastqc -o /home/juliasul/GenomeAnalysis/RNA_prep/fastQC_initial/fastqc_initial_repeat -t 10 *`  <br>
 `cd /proj/genomeanalysis2023/Genome_Analysis/4_Tean_Teh_2017/transcriptome/untrimmed/`   <br>

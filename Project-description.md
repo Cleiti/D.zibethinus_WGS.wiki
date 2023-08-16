@@ -3,7 +3,7 @@ Durian (_Durio zibethinus_) is a tropical fruit native to Southeast Asia. It is 
 
 This project aims to replicate Whole Genome Sequencing data analysis of _Durio zibethinus_ from the [article](https://www.nature.com/articles/ng.3972) by Teh et al. from 2017. The analysis includes a draft genome assembly of _Durio zibethinus_ Musang King cultivar using the fruit stalk, and transcriptomics as well as differential expression of different plant organs from Musang King and Monthong cultivars.
 
-## Workflow and Project timeline
+## Planned Workflow and Project timeline
 The preliminary project plan is shown on the figure below. Any hours not assigned to a task in the workflow will be dedicated to troubleshooting, results analysis and visualization as well as extra analyses, if enough time left.
 ![dfttne](https://user-images.githubusercontent.com/52427029/228706036-d0180a6f-ead1-402a-9831-3f6820e5e54f.jpg)
 

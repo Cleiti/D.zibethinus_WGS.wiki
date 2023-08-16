@@ -4,7 +4,7 @@ Please refer to the following diagram for clearer understanding of the workflow 
 
 ![Untitled Diagram (2)](https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/0ad68d07-3566-461c-b2d4-935b4b898c95)
 
-### Raw data
+## Raw data
 
 This project used three kinds of input raw data: genomic short Illumina reads and genomic long PacBio reads, as well as transcriptomic short Illumina reads. All the input files were in **.fq.gz** format
 
@@ -22,17 +22,17 @@ The reads represent nine different combinations of two plant cultivara (Musang K
 - SRR6156067  Monthong  aril
 - SRR6156069  Monthong  aril
 
-### Short reads preprocessing
+## Short reads preprocessing
 
 Raw illumina reads, both genomic and transcriptomic, were Quality Controlled, trimmed, and Quality Controlled again. The programs used were **FastQC** and **Trimmomatic**. The code for these jobs can be found in folders "DNA_prep_illumina" and "RNA_prep". Transcriptome reads from only one experiment (SRR6040095) needed trimming, and the rest were left unchanged.
 
 The genomic reads passed QC well, while transcriptomic reads did not (both before and after trimming), failing among others in metrics of overrepresenteed sequences and per sequence GC content. The analysis was nevertheless continued with the same data.
 
-### Initial assembly
+## Assembly
 
 The initial assembly was made using long genomic PacBio reads. No initial preprocessing was made, because the assembly software used - **Canu** - includes a QC. The command outputed a **.fasta** file with an assembly. The code for this job can be found in folder "DNA_prep_assembly_pacbio".
 
-### Assembly improvement
+## Assembly improvement
 
 The assembly based on genomic long reads was further improved using genomic short reads. The reads were first indexed and aligned to the assembly using software **BWA** with options **index** and **mem**, creating an alignment file in **.sam** format. The alignment was converted to a compressed format **.bam**, as well as sorted by position and indexed, using **SAMtools**.
 
@@ -45,11 +45,11 @@ The final assembly of scaffold 10 consists of 614 contigs, all of which more tha
 ![image](https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/118c39bf-65a6-494a-951f-4fc7216e3c66)
 ![image](https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/bcb48f32-e950-4eb6-90f5-0be37e11e5ef)
 
-### Genome annotation
+## Genome annotation
 
 The transcriptome reads were aligned (splice-aware) to the final genome assembly using **STAR**, and the alignment file was compressed, sorted and indexed using **SAMtools** as in the previous step. Next, the final genome was annotated using the alignment files, with software **BRAKER**. This produced feature files in **.gtf** and **.gff** formats. The code for these jobs can be found in folder "RNA_alignment" and "DNA_annotation". 
 
-### Feature counting and differential expression analysis
+## Feature counting and differential expression analysis
 
 Genomic features were counted from the **.gtf** file using **HTseq**, and the resulting count file was used for expression comparison between the different cultivars and different plant organs using R package **DEseq2**.  For each analysis, three graphs were created to represent the result: an MA-plot, PCA-plot and an expression heatmap. Due to lack of time, names of the most expressed genes were not able to be retrieved via **eggNOGmapper** and were instead borrowed from a classmate working on the same project. These are the gene names used in heatmaps.
 

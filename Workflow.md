@@ -73,5 +73,5 @@ Heatmap for for expression analysis between plant organs:
 ![image](https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/5b1a6542-8c1d-4335-8780-96d240d0bbb4)
 
 ## Conclusions
-Genome assembly results are good. However, the results of the expression analysis are less satisfactory. The expresison heatmaps show much larger difference between different cultivars than plant organs, which is the opposite of the expected result, since dofferent plant organs have drastic functional differences, unlike different cultivars. The best option would be redoing differential expression analysis with more time, and preferably checking the quality of annotation results.
+Genome assembly results are good. However, the results of the expression analysis are less satisfactory. The expresison heatmaps show much larger difference between different cultivars than plant organs which is the opposite of the expected result, the since different plant organs have drastic functional differences, unlike the different cultivars. The best option would be redoing differential expression analysis with more time, and preferably checking the quality of annotation results.
 

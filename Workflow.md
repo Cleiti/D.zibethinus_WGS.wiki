@@ -26,10 +26,10 @@ The reads represent nine different combinations of two plant cultivara (Musang K
 
 ## Short reads preprocessing
 
-Raw illumina reads, both genomic and transcriptomic, were Quality Controlled, trimmed, and Quality Controlled again. The programs used were **FastQC** and **Trimmomatic**. 
-Initial QC code:   
-`fastqc -o ~/GenomeAnalysis/DNA_prep_illumina/ -t 6 *`
-Trimming code (long lines, one line per scaffold, three scaffolds):  
+Raw illumina reads, both genomic and transcriptomic, were Quality Controlled, trimmed, and Quality Controlled again. The programs used were **FastQC** and **Trimmomatic**.   
+Initial QC code:     
+`fastqc -o ~/GenomeAnalysis/DNA_prep_illumina/ -t 6 *`  
+Trimming code (long lines, one line per scaffold, three scaffolds):    
 `trimmomatic PE SRR6058604_scaffold_06.1P.fastq.gz SRR6058604_scaffold_06.2P.fastq.gz \  
     illumina_scaffold06.paired.forward.trimmed.fastq.gz illumina_scaffold06.unpaired.forward.trimmed.fastq.gz \  
     illumina_scaffold06.paired.reverse.trimmed.fastq.gz illumina_scaffold06.unpaired.reverse.trimmed.fastq.gz \  

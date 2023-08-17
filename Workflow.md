@@ -28,14 +28,14 @@ The reads represent nine different combinations of two plant cultivara (Musang K
 
 Raw illumina reads, both genomic and transcriptomic, were Quality Controlled, trimmed, and Quality Controlled again. The programs used were **FastQC** and **Trimmomatic**. <br>
 QC parameters: <br>
-- 6 threads
+- 6 threads <br>
 Initial QC code:<br>
 `fastqc -o ~/GenomeAnalysis/DNA_prep_illumina/ -t 6 *`<br>
 Trimming parameters: <br>
-- Paired end reads
-- Illumina Tru-seq3 adapters removed
-- Leading and trailing bases below quality 3 removed
-- Reads shorter than 36 bases removed
+- Paired end reads<br>
+- Illumina Tru-seq3 adapters removed<br>
+- Leading and trailing bases below quality 3 removed<br>
+- Reads shorter than 36 bases removed<br>
 Trimming code: <br>
 `trimmomatic PE SRR6058604_scaffold_06.1P.fastq.gz SRR6058604_scaffold_06.2P.fastq.gz illumina_scaffold06.paired.forward.trimmed.fastq.gz illumina_scaffold06.unpaired.forward.trimmed.fastq.gz illumina_scaffold06.paired.reverse.trimmed.fastq.gz illumina_scaffold06.unpaired.reverse.trimmed.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 MINLEN:36` <br> 
 Post-trim QC: <br>
@@ -51,10 +51,10 @@ The genomic reads passed QC well, while transcriptomic reads did not (both befor
 ## Assembly
 
 The initial assembly was made using long genomic PacBio reads in software **Canu**. No initial preprocessing was made, because Canu includes a QC. <br> 
-Canu parameters:
-- max threads 10
-- no algorithms are run using grid control
-- genome size for selected scaffold (here sc11) 23775123 base pairs. (from metadata)
+Canu parameters:<br>
+- max threads 10<br>
+- no algorithms are run using grid control<br>
+- genome size for selected scaffold (here sc11) 23775123 base pairs. (from metadata)<br>
 The following command was used: <br>
 `canu -maxThreads=10 -useGrid=false -p pacbioassembly_scaffold11 -d . genomeSize=23775123 -pacbio SRR6037732_scaffold_11.fq.gz` <br>
 The command outputs a **.fasta** file with an assembly. 
@@ -85,42 +85,38 @@ The final assembly of scaffold 10 consists of 614 contigs, all of which more tha
 
 The transcriptome reads were aligned (splice-aware) to the final genome assembly using **STAR**. <br>
 Indexing parameters: <br>
-- 10 threads
-- custom value 11 of genomeSAindexNbases for very small genome (since genome size is only one scaffold), calculated using the following formula: min(14, log2(GenomeLength)/2 - 1).
-`STAR --runThreadN 10 \
---runMode genomeGenerate \
---genomeDir /proj/genomeanalysis2023/nobackup/work/jusu/jusu_STAR/genomeindex/sc06 \
---genomeFastaFiles assembly_corrected_scaffold06.fasta.masked \
---genomeSAindexNbases 11`
+- 10 threads<br>
+- custom value 11 of genomeSAindexNbases for very small genome (since genome size is only one scaffold), calculated using the following formula: min(14, log2(GenomeLength)/2 - 1).<br>
+`STAR --runThreadN 10 --runMode genomeGenerate --genomeDir /proj/genomeanalysis2023/nobackup/work/jusu/jusu_STAR/genomeindex/sc06 --genomeFastaFiles assembly_corrected_scaffold06.fasta.masked --genomeSAindexNbases 11`<br>
 Alignment parameters (the alignment command was written separately for each run for each scaffold. Only one of these is demonstrated here):<br>
-- 10 threads
-- output file type BAM to save storage
-- output files sorted by coordinate
-- output unmapped reads within the main output file
-- use standard output file attributes
-- input gzipped files -> read with zcat
+- 10 threads<br>
+- output file type BAM to save storage<br>
+- output files sorted by coordinate<br>
+- output unmapped reads within the main output file<br>
+- use standard output file attributes<br>
+- input gzipped files -> read with zcat<br>
 `STAR --genomeDir /proj/genomeanalysis2023/nobackup/work/jusu/jusu_STAR/genomeindex/sc06 --runThreadN 10 --readFilesIn SRR6040092_scaffold_06.1.fastq.gz SRR6040092_scaffold_06.2.fastq.gz --outFileNamePrefix proj/genomeanalysis2023/nobackup/work/jusu/jusu_STAR/align/sc06/SRR.92/SRR_92_sc06_aligned --outSAMtype BAM SortedByCoordinate --outSAMunmapped Within --outSAMattributes Standard --readFilesCommand zcat`
 
 The alignment file was compressed, sorted and indexed using **SAMtools** as in the previous step. <br>
 `samtools view -S -b sc06/SRR.66/SRR_66_sc06_aligned--outSAMtypeAligned.out.sam > /proj/genomeanalysis2023/nobackup/work/jusu/jusu_STAR/align/bamfiles/SRR_66_sc06.bam` <br>
-`samtools sort -o bamfiles_sorted/SRR_66_sc06.bam SRR_66_sc06.bam`
+`samtools sort -o bamfiles_sorted/SRR_66_sc06.bam SRR_66_sc06.bam`<br>
 `samtools index SRR_66_sc06.bam`
 
 Next, the final genome was annotated using the alignment files, with software **BRAKER**. This produced feature files in **.gtf** and **.gff** formats. <br>
 Braker parameters: <br>
-- use existing species files if already ran braker
-- use softmasking (repeats written in lowercase rather than replaced with N's)
-- 10 threads
-- construct UTR training examples using BAM files
-`braker.pl --useexisting species=D_zibethinus --genome=/proj/genomeanalysis2023/nobackup/work/jusu/jusu_quast/repeatmasker/scaffold10/assembly_corrected_scaffold10.fasta.masked --softmasking --bam=$bamdir/SRR_66_sc10.bam,$bamdir/SRR_67_sc10.bam,$bamdir/SRR_69_sc10.bam,$bamdir/SRR_92_sc10.bam,$bamdir/SRR_93_sc10.bam,$bamdir/SRR_94_sc10.bam,$bamdir/SRR_95_sc10.bam,$bamdir/SRR_96_sc10.bam,$bamdir/SRR_97_sc10.bam	--cores=10 --UTR=on  `
+- use existing species files if already ran braker<br>
+- use softmasking (repeats written in lowercase rather than replaced with N's)<br>
+- 10 threads<br>
+- construct UTR training examples using BAM files<br>
+`braker.pl --useexisting species=D_zibethinus --genome=/proj/genomeanalysis2023/nobackup/work/jusu/jusu_quast/repeatmasker/scaffold10/assembly_corrected_scaffold10.fasta.masked --softmasking --bam=$bamdir/SRR_66_sc10.bam,$bamdir/SRR_67_sc10.bam,$bamdir/SRR_69_sc10.bam,$bamdir/SRR_92_sc10.bam,$bamdir/SRR_93_sc10.bam,$bamdir/SRR_94_sc10.bam,$bamdir/SRR_95_sc10.bam,$bamdir/SRR_96_sc10.bam,$bamdir/SRR_97_sc10.bam	--cores=10 --UTR=on`
 
 ## Feature counting and differential expression analysis
 
 Genomic features were counted from the **.gtf** file using **HTseq**. With a bash pipe, the command outputs a .txt file with counts. <br>
 Htseq parameters: <br>
-- input format BAM
-- input data is not stranded (a read is considered to be overlapping with a feature regardless of which strand it's on)
-- input data sorted by position (coordinate)
+- input format BAM<br>
+- input data is not stranded (a read is considered to be overlapping with a feature regardless of which strand it's on)<br>
+- input data sorted by position (coordinate)<br>
 `bam=/proj/genomeanalysis2023/nobackup/work/jusu/jusu_STAR/align/bamfiles/bamfiles_sorted
 gtf=/proj/genomeanalysis2023/nobackup/work/jusu/jusu_braker/sc10/braker/Sp_4/GeneMark-ET
 htseq-count -f bam -s no -r pos $bam/SRR_66_sc10.bam $bam/SRR_67_sc10.bam $bam/SRR_69_sc10.bam $bam/SRR_92_sc10.bam $bam/SRR_93_sc10.bam $bam/SRR_94_sc10.bam $bam/SRR_95_sc10.bam $bam/SRR_96_sc10.bam $bam/SRR_97_sc10.bam $gtf/genemark.gtf > /home/juliasul/GenomeAnalysis/count_features/sc10_count.txt`

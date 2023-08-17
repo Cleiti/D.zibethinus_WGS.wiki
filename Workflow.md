@@ -70,7 +70,17 @@ Canu parameters:
 
 The following command was used: 
 
-`canu -maxThreads=10 -useGrid=false -p pacbioassembly_scaffold11 -d . genomeSize=23775123 -pacbio SRR6037732_scaffold_11.fq.gz` <br>
+`canu -maxThreads=10 -useGrid=false -p pacbioassembly_scaffold11 -d . genomeSize=23775123 -pacbio SRR6037732_scaffold_11.fq.gz` 
+
+The canu QC for scaffold 06 resulted in the following data:
+- amount of reads: 266898; after overlap correction: 40347
+- amount of bases: 2048960181 bases; after overlap correction: 116386120
+- coverage: 67.2 times; after overlap correction: 4.3 times
+- N50: 9909; after overlap correction: 8847
+- 653 sequences assembled, total length 34 Mbp
+- 7370 sequences unassembled, total length 47 Mbp
+
+The initial assembly is build from data with good coverage, but more than half of the sequence length couldn't be assembled (for sc06). This is an unsatisfactory result, possibly depending on the original genome quality. An improvement of this step would possibly require obtaining new samples and redoing the sequencing, but a long read assembly can also be improved with short reads, as described below.
 
 ## Assembly improvement
 
@@ -103,6 +113,8 @@ The final assembly of scaffold 10 consists of 614 contigs, all of which more tha
 ![image](https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/118c39bf-65a6-494a-951f-4fc7216e3c66)
 ![image](https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/bcb48f32-e950-4eb6-90f5-0be37e11e5ef)
 
+After the improvement the assembly quality is good and the problems with the initial assembly were successfully corrected. 
+
 ## Genome annotation
 
 The transcriptome reads were aligned (splice-aware) to the final genome assembly using **STAR**. 
@@ -131,7 +143,9 @@ The alignment file was compressed, sorted and indexed using **SAMtools** as in t
 
 `samtools index SRR_66_sc06.bam`
 
-Next, the final genome was annotated using the alignment files, with software **BRAKER**. This produced feature files in **.gtf** and **.gff** formats.
+The alingment steps produced alignment files in **.bam** format as well as index files in **.bai** format.
+
+Next, the final genome was annotated using the alignment files, with software **BRAKER**.
 
 Braker parameters: 
 - use existing species files if already ran braker
@@ -140,6 +154,8 @@ Braker parameters:
 - construct UTR training examples using BAM files
 
 `braker.pl --useexisting species=D_zibethinus --genome=/proj/genomeanalysis2023/nobackup/work/jusu/jusu_quast/repeatmasker/scaffold10/assembly_corrected_scaffold10.fasta.masked --softmasking --bam=$bamdir/SRR_66_sc10.bam,$bamdir/SRR_67_sc10.bam,$bamdir/SRR_69_sc10.bam,$bamdir/SRR_92_sc10.bam,$bamdir/SRR_93_sc10.bam,$bamdir/SRR_94_sc10.bam,$bamdir/SRR_95_sc10.bam,$bamdir/SRR_96_sc10.bam,$bamdir/SRR_97_sc10.bam	--cores=10 --UTR=on`
+
+The annotation produced feature files in **.gtf** and **.gff** formats.
 
 ## Feature counting and differential expression analysis
 

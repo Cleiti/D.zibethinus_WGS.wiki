@@ -154,7 +154,7 @@ A PCA plot clusters samples based on their similarity, representing expression i
 Heatmap for for expression analysis between cultivars: 
 <img src="https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/4d6af4f4-bf30-47a4-beb8-65e5fa58da36" width="500">
 
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+Each column in the plot above represents a sample, and each row a specific gene. Due to time constraints, the problem with not all gene names being specified wasn't solved, leading to some of the rows being labeled "UNKNOWN".  The genes represented with warm colors are up-regulated, and with cold colors down-regulated. The heatmap for cultivar comparison is the same as for plant organ comparison, with only difference being the grouping labels. It shows that E3 ubiquitin-protein ligase is highly up-regulated for certain samples corresponding to Musang King cultivar (run names ending with 94-95, last two to the right) and highly down-regulated for the run name ending with 67 (first to the left) corresponding to Monthnong cultivar. The overall view of the heatmap shows many genes being up-regulated in Musang King cultivar and down-regulated in Monthong cultivar.
 
 ### Expression analysis between plant organs
 
@@ -171,8 +171,14 @@ This PCA plot also has three clusters two of which correspond to plant aril and 
 Heatmap for for expression analysis between plant organs: 
 <img src="https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/5b1a6542-8c1d-4335-8780-96d240d0bbb4" width="500">
 
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+In this plot we can see that both the above mentioned expression high- and low-spots for E3 ubiquitin-protein ligase belong to aril tissue. This shows that the different cultivars have significant functional differences when it comes to this specific gene. For the aril of the monthong cultivar, it's the only highly up-regulated gene among the ones tested. There can't be any comparison between the different plant organs in the monthong cultivar because the only monthong samples are from the aril, but such comparisons can be made for the Musang King cultivar: glutamate synthase, methionine and v-type proton ATPase subunit are not under strong regulation in any of the plant organs, while xyloglucan galactosyltransferase is strongly down-regulated in the aril. Many other genes in Musang King aril are strongly down-regulated, including some unidentified genes. More information would be available from these plots if all the genes were identified.
 
 ## Conclusions
-Genome assembly results are good. However, the results of the expression analysis are less satisfactory. The MA-plots and the expression heatmaps show much larger difference between cultivars than between plant organs, which is the opposite of the expected results. The hypothesis was high expression differences in the different plant organs due to drastic functional differences, and less in the different cultivars. The best option for continuation of this project would be redoing the differential expression analyses with more time, and preferably checking the quality of annotation results.
+Genome assembly results are good. The expression analysis would benefit from improvements, but still gives some results, including the following:
+- The E3 biquitin-protein ligase gene is strongly up-regulated in aril of Musang King, and strongly down-regulated in aril of Monthong, suggesting functional differences.
+- The xyloglucan galactosyltransferase gene in aril of Musang King is strongly downregulated.
+- There are overall quite high expression differences between the cultivars, and seemingly less differences between the plant organs. This is an unexpected result that would require some verification.
+- Plant leaf, room and stem have overall a similar expression profile compared to aril.
+
+The best option for continuation of this project would be redoing the differential expression analyses with more time, and preferably checking the quality of annotation results.
 

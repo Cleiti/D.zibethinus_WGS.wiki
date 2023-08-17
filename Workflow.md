@@ -31,7 +31,7 @@ Raw illumina reads, both genomic and transcriptomic, were Quality Controlled, tr
 QC parameters: 
 - 6 threads 
 
-Initial QC code:
+Initial QC code:  <br>
 `fastqc -o ~/GenomeAnalysis/DNA_prep_illumina/ -t 6 *`
 
 Trimming parameters: 
@@ -79,7 +79,7 @@ The alignment was converted to a compressed format **.bam**, as well as sorted b
 The initial assembly was subsequently corrected with the alignment using software **Pilon** (10 threads, vcf gile generated). <br>
 `java -jar /sw/bioinfo/Pilon/1.24/rackham/pilon.jar --genome pacbioassembly_scaffold11.contigs.fasta --bam aligned_scaffold11_sorted.bam --output assembly_corrected_scaffold11 --outdir ./pilon_scaffold11 --vcf --threads 10`
 
-The final assembly was Quality Controlled using **QUAST** (10 threads, eukaryote genome, circos plot generated, gene finding with GeneMark-ES applied, conserved gene finding with BUSCO applied) and the sequence repeats were softmasked using **RepeatMasker** (10 threads, taxonomical group rosids, return html results).<br>
+The final assembly was Quality Controlled using **QUAST** (10 threads, eukaryote genome, circos plot generated, gene finding with GeneMark-ES applied, conserved gene finding with BUSCO applied) and the sequence repeats were softmasked using **RepeatMasker** (10 threads, taxonomy group rosids, return html results).<br>
 `quast.py -t 10 -e --circos -f -b assembly_corrected_scaffold06.fasta`<br>
 `RepeatMasker -pa 10 -species rosids -html -dir repeatmasker/scaffold06 assembly_corrected_scaffold06.fasta`
 
@@ -136,27 +136,43 @@ Htseq parameters:
 gtf=/proj/genomeanalysis2023/nobackup/work/jusu/jusu_braker/sc10/braker/Sp_4/GeneMark-ET
 htseq-count -f bam -s no -r pos $bam/SRR_66_sc10.bam $bam/SRR_67_sc10.bam $bam/SRR_69_sc10.bam $bam/SRR_92_sc10.bam $bam/SRR_93_sc10.bam $bam/SRR_94_sc10.bam $bam/SRR_95_sc10.bam $bam/SRR_96_sc10.bam $bam/SRR_97_sc10.bam $gtf/genemark.gtf > /home/juliasul/GenomeAnalysis/count_features/sc10_count.txt`
 
-The resulting count file was used for expression comparison between the different cultivars and different plant organs using R package **DEseq2**. The code is too large to present here, but can be found in the codefile deSEQ.r. For each analysis, three graphs were created to represent the result: an MA-plot, PCA-plot and an expression heatmap. Due to lack of time, names of the most expressed genes were not retrieved via **eggNOGmapper** and were instead borrowed from a classmate working on the same project. These gene names are used in heatmaps.
+The resulting count file was used for expression comparison between the different cultivars and different plant organs using R package **DEseq2**. The code is too large to present here, but can be found in the codefile deSEQ.r. For each analysis, three graphs were created to represent the result: an Mean-average plot (MA-plot), Principal Component Analysis (PCA-plot) and an expression heatmap. Due to lack of time, names of the most expressed genes were not retrieved via **eggNOGmapper** and were instead borrowed from a classmate working on the same project. These gene names are used in heatmaps.
+
+## Results
+### Expression analysis between cultivars
 
 MA-plot for expression analysis between cultivars: 
 ![image](https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/67e882da-40fe-4c63-833a-a10b17577ad2)
-In the plot, each dot represents a gene and red dots specifically represent genes with p-value > 0.1. The y-axis is -- and x-axis shows average expression in all samples. The plot suggests quite high differences in expression patterns between the two cultivars, and also has interestingly straight lines in the left corner, which is not exactly normal for this kind of plots. The values are not either evenly dispersed in relation to the x-axis. Similar conclusions are true about the MA-plot for the plant organs expressions, below.
+
+In the plot, each dot represents a gene and blue dots represent genes with p-value < 0.1. The x-axis shows average expression across all samples and the y-axis is log-fold-change between experimental groups. Genes with similar expression between the different cultivars are clustered close to centerline of the plot, while the genes with with different expression are further away from the center. The plot suggests quite high differences in expression patterns between the two cultivars, because there are a lot of genes with significant p-values rather far away from the centerline. In a good MA-plot the dots should be evenly dispersed in relation to the x-axis, which values in this plot are not, which I can not explain. The linear relationships on this plot arise from one of the expression values being 0 in several columns of one of the datasets.
 
 PCA-plot for for expression analysis between cultivars: 
 ![image](https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/4561cd87-0355-4d9b-b81f-33064ed92ddb)
 
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+
 Heatmap for for expression analysis between cultivars: 
 ![image](https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/4d6af4f4-bf30-47a4-beb8-65e5fa58da36)
+
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+
+### Expression analysis between plant organs
 
 MA-plot for expression analysis between plant organs: 
 ![image](https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/96ac5e99-dd83-4948-8968-83bf48006340)
 
+Unlike the MA-plot for the previous analysis, this plot suggests less differences in expression patterns between plant organs due to few significant values being far away from the centerline. This graph displays somewhat even dispersion of the values around the the horizontal centerline, indicating better data. Similarly to the cultivar comparison MA-plot, the linear relationships on this plot indicate 0-values in several data columns. Interestingly enough and unlike the cultivar comparison plot, these are in the lower half of the graph.
+
 PCA-plot for for expression analysis between plant organs:
 ![image](https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/dc76db92-c935-41f2-ad4d-41f0acb3dbfc)
+
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 
 Heatmap for for expression analysis between plant organs: 
 ![image](https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/5b1a6542-8c1d-4335-8780-96d240d0bbb4)
 
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+
 ## Conclusions
-Genome assembly results are good. However, the results of the expression analysis are less satisfactory. The expresison heatmaps show much larger difference between different cultivars than plant organs which is the opposite of the expected result, the since different plant organs have drastic functional differences, unlike the different cultivars. The best option would be redoing differential expression analysis with more time, and preferably checking the quality of annotation results.
+Genome assembly results are good. However, the results of the expression analysis are less satisfactory. The MA-plots and the expression heatmaps show much larger difference between cultivars than between plant organs, which is the opposite of the expected results. The hypothesis was high expression differences in the different plant organs due to drastic functional differences, and less in the different cultivars. The best option for continuation of this project would be redoing the differential expression analyses with more time, and preferably checking the quality of annotation results.
 

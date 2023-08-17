@@ -31,7 +31,8 @@ Raw illumina reads, both genomic and transcriptomic, were Quality Controlled, tr
 QC parameters: 
 - 6 threads 
 
-Initial QC code:  <br>
+Initial QC code:
+
 `fastqc -o ~/GenomeAnalysis/DNA_prep_illumina/ -t 6 *`
 
 Trimming parameters: 
@@ -40,15 +41,20 @@ Trimming parameters:
 - Leading and trailing bases below quality 3 removed
 - Reads shorter than 36 bases removed
 
-Trimming code: <br>
-`trimmomatic PE SRR6058604_scaffold_06.1P.fastq.gz SRR6058604_scaffold_06.2P.fastq.gz <br> illumina_scaffold06.paired.forward.trimmed.fastq.gz illumina_scaffold06.unpaired.forward.trimmed.fastq.gz illumina_scaffold06.paired.reverse.trimmed.fastq.gz illumina_scaffold06.unpaired.reverse.trimmed.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 MINLEN:36` 
+Trimming code:
 
-Post-trim QC: <br>
+`trimmomatic PE SRR6058604_scaffold_06.1P.fastq.gz SRR6058604_scaffold_06.2P.fastq.gz illumina_scaffold06.paired.forward.trimmed.fastq.gz illumina_scaffold06.unpaired.forward.trimmed.fastq.gz illumina_scaffold06.paired.reverse.trimmed.fastq.gz illumina_scaffold06.unpaired.reverse.trimmed.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 MINLEN:36` 
+
+Post-trim QC:
+
 `fastqc -o ~/GenomeAnalysis/DNA_prep_illumina/fastq_trimmed -t 6 *`
 
-Transcriptome reads were preprocessed in the same way. Fastqc parameters: 10 threads, running from raw file folders for trimmed and untrimmed reads each. Reads from only one experiment (SRR6040095) needed trimming, trim run with the same parameters as above.<br>
-`fastqc -o /home/juliasul/GenomeAnalysis/RNA_prep/fastQC_initial/fastqc_initial_repeat -t 10 *`<br>
-`trimmomatic PE SRR6040095_scaffold_06.1.fastq.gz SRR6040095_scaffold_06.2.fastq.gz RNA_sc06.paired.forward.trimmed.fastq.gz RNA_sc06.unpaired.forward.trimmed.fastq.gz RNA_sc06.paired.reverse.trimmed.fastq.gz RNA_sc06.unpaired.reverse.trimmed.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 MINLEN:36`<br>
+Transcriptome reads were preprocessed in the same way. Fastqc parameters: 10 threads, running from raw file folders for trimmed and untrimmed reads each. Reads from only one experiment (SRR6040095) needed trimming, trim run with the same parameters as above.
+
+`fastqc -o /home/juliasul/GenomeAnalysis/RNA_prep/fastQC_initial/fastqc_initial_repeat -t 10 *`
+
+`trimmomatic PE SRR6040095_scaffold_06.1.fastq.gz SRR6040095_scaffold_06.2.fastq.gz RNA_sc06.paired.forward.trimmed.fastq.gz RNA_sc06.unpaired.forward.trimmed.fastq.gz RNA_sc06.paired.reverse.trimmed.fastq.gz RNA_sc06.unpaired.reverse.trimmed.fastq.gz ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 MINLEN:36`
+
 `fastqc -o /home/juliasul/GenomeAnalysis/RNA_prep/fastQC_trimmed -t 10 RNA_sc06* RNA_sc10* RNA_sc11*`  
 
 The genomic reads passed QC well, while transcriptomic reads did not (both before and after trimming), failing among others in metrics of overrepresenteed sequences and per sequence GC content. The analysis was nevertheless continued with the same data, due to lack of any other data or time.
@@ -62,25 +68,34 @@ Canu parameters:
 - no algorithms are run using grid control
 - genome size for selected scaffold (here sc11) 23775123 base pairs. (from metadata)
 
-The following command was used: <br>
+The following command was used: 
+
 `canu -maxThreads=10 -useGrid=false -p pacbioassembly_scaffold11 -d . genomeSize=23775123 -pacbio SRR6037732_scaffold_11.fq.gz` <br>
 
 ## Assembly improvement
 
-The assembly based on genomic long reads was further improved using genomic short reads. The reads were first indexed and aligned to the assembly using software **BWA** with options **index** and **mem** (10 threads), creating an alignment file in **.sam** format: <br>
-`bwa index pacbioassembly_scaffold06.contigs.fasta`<br>
+The assembly based on genomic long reads was further improved using genomic short reads. The reads were first indexed and aligned to the assembly using software **BWA** with options **index** and **mem** (10 threads), creating an alignment file in **.sam** format:
+
+`bwa index pacbioassembly_scaffold06.contigs.fasta`
+
 `bwa mem -t 10 pacbioassembly_scaffold06.contigs.fasta /home/juliasul/GenomeAnalysis/DNA_prep_illumina/trimmomatic/illumina_scaffold06.paired.forward.trimmed.fastq.gz  /home/juliasul/GenomeAnalysis/DNA_prep_illumina/trimmomatic/illumina_scaffold06.paired.reverse.trimmed.fastq.gz > /proj/genomeanalysis2023/nobackup/work/jusu_bwa/scaffold06/aligned_scaffold06.sam` 
 
-The alignment was converted to a compressed format **.bam**, as well as sorted by position and indexed, using **SAMtools** (10 threads, input in SAM format): <br>
-`samtools view -S -@ 10 -b scaffold06/aligned_scaffold06.sam > aligned_scaffold06.bam` <br>
-`samtools sort -o aligned_scaffold06_sorted.bam -@ 10 aligned_scaffold06.bam` <br>
-`samtools index -@ 10 aligned_scaffold06_sorted.bam` <br>
+The alignment was converted to a compressed format **.bam**, as well as sorted by position and indexed, using **SAMtools** (10 threads, input in SAM format):
 
-The initial assembly was subsequently corrected with the alignment using software **Pilon** (10 threads, vcf gile generated). <br>
+`samtools view -S -@ 10 -b scaffold06/aligned_scaffold06.sam > aligned_scaffold06.bam`
+
+`samtools sort -o aligned_scaffold06_sorted.bam -@ 10 aligned_scaffold06.bam` 
+
+`samtools index -@ 10 aligned_scaffold06_sorted.bam` 
+
+The initial assembly was subsequently corrected with the alignment using software **Pilon** (10 threads, vcf gile generated). 
+
 `java -jar /sw/bioinfo/Pilon/1.24/rackham/pilon.jar --genome pacbioassembly_scaffold11.contigs.fasta --bam aligned_scaffold11_sorted.bam --output assembly_corrected_scaffold11 --outdir ./pilon_scaffold11 --vcf --threads 10`
 
-The final assembly was Quality Controlled using **QUAST** (10 threads, eukaryote genome, circos plot generated, gene finding with GeneMark-ES applied, conserved gene finding with BUSCO applied) and the sequence repeats were softmasked using **RepeatMasker** (10 threads, taxonomy group rosids, return html results).<br>
-`quast.py -t 10 -e --circos -f -b assembly_corrected_scaffold06.fasta`<br>
+The final assembly was Quality Controlled using **QUAST** (10 threads, eukaryote genome, circos plot generated, gene finding with GeneMark-ES applied, conserved gene finding with BUSCO applied) and the sequence repeats were softmasked using **RepeatMasker** (10 threads, taxonomy group rosids, return html results).
+
+`quast.py -t 10 -e --circos -f -b assembly_corrected_scaffold06.fasta`
+
 `RepeatMasker -pa 10 -species rosids -html -dir repeatmasker/scaffold06 assembly_corrected_scaffold06.fasta`
 
 The final assembly of scaffold 10 consists of 614 contigs, all of which more than 1000bp in size and have GC content of 31.44%. The following plots generated by **QUAST** describe the cumulative length of contigs and the GC content distribution in the assembly:
@@ -108,9 +123,12 @@ Alignment parameters (the alignment command was written separately for each run 
 
 `STAR --genomeDir /proj/genomeanalysis2023/nobackup/work/jusu/jusu_STAR/genomeindex/sc06 --runThreadN 10 --readFilesIn SRR6040092_scaffold_06.1.fastq.gz SRR6040092_scaffold_06.2.fastq.gz --outFileNamePrefix proj/genomeanalysis2023/nobackup/work/jusu/jusu_STAR/align/sc06/SRR.92/SRR_92_sc06_aligned --outSAMtype BAM SortedByCoordinate --outSAMunmapped Within --outSAMattributes Standard --readFilesCommand zcat`
 
-The alignment file was compressed, sorted and indexed using **SAMtools** as in the previous step. <br>
-`samtools view -S -b sc06/SRR.66/SRR_66_sc06_aligned--outSAMtypeAligned.out.sam > /proj/genomeanalysis2023/nobackup/work/jusu/jusu_STAR/align/bamfiles/SRR_66_sc06.bam` <br>
-`samtools sort -o bamfiles_sorted/SRR_66_sc06.bam SRR_66_sc06.bam`<br>
+The alignment file was compressed, sorted and indexed using **SAMtools** as in the previous step. 
+
+`samtools view -S -b sc06/SRR.66/SRR_66_sc06_aligned--outSAMtypeAligned.out.sam > /proj/genomeanalysis2023/nobackup/work/jusu/jusu_STAR/align/bamfiles/SRR_66_sc06.bam`
+
+`samtools sort -o bamfiles_sorted/SRR_66_sc06.bam SRR_66_sc06.bam`
+
 `samtools index SRR_66_sc06.bam`
 
 Next, the final genome was annotated using the alignment files, with software **BRAKER**. This produced feature files in **.gtf** and **.gff** formats.

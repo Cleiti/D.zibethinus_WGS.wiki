@@ -28,7 +28,7 @@ The reads represent nine different combinations of two plant cultivara (Musang K
 
 Raw illumina reads, both genomic and transcriptomic, were Quality Controlled, trimmed, and Quality Controlled again. The programs used were **FastQC** and **Trimmomatic**. <br>
 QC parameters: <br>
-- 6 threads <br>
+- 6 threads <br> <br>
 Initial QC code:<br>
 `fastqc -o ~/GenomeAnalysis/DNA_prep_illumina/ -t 6 *`<br>
 Trimming parameters: <br>

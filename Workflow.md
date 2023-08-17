@@ -147,29 +147,29 @@ MA-plot for expression analysis between cultivars:
 In the plot, each dot represents a gene and blue dots represent genes with p-value < 0.1. The x-axis shows average expression across all samples and the y-axis is log-fold-change between experimental groups. Genes with similar expression between the different cultivars are clustered close to centerline of the plot, while the genes with with different expression are further away from the center. The plot suggests quite high differences in expression patterns between the two cultivars, because there are a lot of genes with significant p-values rather far away from the centerline. In a good MA-plot the dots should be evenly dispersed in relation to the x-axis, which values in this plot are not, which I can not explain. The linear relationships on this plot arise from one of the expression values being 0 in several columns of one of the datasets.
 
 PCA-plot for for expression analysis between cultivars: 
-![image](https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/4561cd87-0355-4d9b-b81f-33064ed92ddb)
+<img src="https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/4561cd87-0355-4d9b-b81f-33064ed92ddb" width="500">
 
 A PCA plot clusters samples based on their similarity, representing expression in each sample by one dot across all genes. It is built using two parameters - PC1 and PC2, each of which is actually a line for expression comparison of two genes (but for different principal components), combined into all-to-all comparisons as an axis (More detailed on this here: https://blog.bioturing.com/2018/06/14/principal-component-analysis-explained-simply/). The plot for cultivar analysis doesn't have enough samples for any clear or conclusive results, but seems to have three somewhat distinct clusters: two corresponsing to Musang King cultivar, and one to Monthong cultivar (with one Musang King sample mixed in). The plot results are meaningsful since the PCA variance proportions combined (54% and 24%) account for most variation in the data.
 
 Heatmap for for expression analysis between cultivars: 
-![image](https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/4d6af4f4-bf30-47a4-beb8-65e5fa58da36)
+<img src="https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/4d6af4f4-bf30-47a4-beb8-65e5fa58da36" width="500">
 
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 
 ### Expression analysis between plant organs
 
 MA-plot for expression analysis between plant organs: 
-![image](https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/96ac5e99-dd83-4948-8968-83bf48006340)
+<img src="https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/96ac5e99-dd83-4948-8968-83bf48006340" width="500">
 
 Unlike the MA-plot for the previous analysis, this plot suggests less differences in expression patterns between plant organs due to few significant values being far away from the centerline. This graph displays somewhat even dispersion of the values around the the horizontal centerline, indicating better data. Similarly to the cultivar comparison MA-plot, the linear relationships on this plot indicate 0-values in several data columns. Interestingly enough and unlike the cultivar comparison plot, these are in the lower half of the graph.
 
 PCA-plot for for expression analysis between plant organs:
-![image](https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/dc76db92-c935-41f2-ad4d-41f0acb3dbfc)
+<img src="https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/dc76db92-c935-41f2-ad4d-41f0acb3dbfc" width="500">
 
 This PCA plot also has three clusters two of which correspond to plant aril and one to a mix of leaf, root and stem. This graph would be much more useful (and have more conclusive results) if applied to more samples, for example the combined samples of all three provided scaffolds.
 
 Heatmap for for expression analysis between plant organs: 
-![image](https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/5b1a6542-8c1d-4335-8780-96d240d0bbb4)
+<img src="https://github.com/Cleiti/D.zibethinus_WGS/assets/52427029/5b1a6542-8c1d-4335-8780-96d240d0bbb4" width="500">
 
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 
